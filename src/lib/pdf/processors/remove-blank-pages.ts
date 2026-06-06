@@ -70,7 +70,7 @@ export class RemoveBlankPagesProcessor extends BasePDFProcessor {
             canvas.height = viewport.height;
 
             await page.render({
-              canvasContext: context,
+              canvas: null, canvasContext: context,
               viewport: viewport,
             }).promise;
 

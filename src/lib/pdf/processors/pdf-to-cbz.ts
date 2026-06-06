@@ -155,7 +155,7 @@ export class PDFToCBZProcessor extends BasePDFProcessor {
         }
 
         await page.render({
-          canvasContext: ctx,
+          canvas: null, canvasContext: ctx,
           viewport: viewport,
         }).promise;
 

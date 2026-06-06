@@ -92,7 +92,7 @@ export function GridCombineTool({ className = '' }: GridCombineToolProps) {
             canvas.height = viewport.height;
 
             await page.render({
-                canvasContext: context,
+                canvas: null, canvasContext: context,
                 viewport: viewport,
             }).promise;
 

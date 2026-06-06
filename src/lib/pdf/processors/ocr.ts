@@ -274,7 +274,7 @@ export class OCRProcessor extends BasePDFProcessor {
 
     // Render PDF page to canvas
     await page.render({
-      canvasContext: ctx,
+      canvas: null, canvasContext: ctx,
       viewport: viewport,
     }).promise;
 

@@ -1,3 +1,7 @@
+if (typeof window === 'undefined') {
+  (globalThis as any).DOMMatrix = class DOMMatrix {};
+}
+
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { getToolById, getAllTools } from '@/config/tools';

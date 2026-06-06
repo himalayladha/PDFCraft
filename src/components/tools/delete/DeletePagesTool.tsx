@@ -81,7 +81,7 @@ export function DeletePagesTool({ className = '' }: DeletePagesToolProps) {
           canvas.width = viewport.width;
           
           await page.render({
-            canvasContext: context,
+            canvas: null, canvasContext: context,
             viewport: viewport,
           }).promise;
           

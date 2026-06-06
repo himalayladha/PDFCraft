@@ -78,7 +78,7 @@ export class InvertColorsProcessor extends BasePDFProcessor {
         const ctx = canvas.getContext('2d')!;
 
         await page.render({
-          canvasContext: ctx,
+          canvas: null, canvasContext: ctx,
           viewport: renderViewport,
         }).promise;
 

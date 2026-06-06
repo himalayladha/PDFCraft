@@ -215,7 +215,7 @@ export function BookmarkTool({ className = '' }: BookmarkToolProps) {
       canvas.height = scaledViewport.height;
 
       await page.render({
-        canvasContext: ctx,
+        canvas: null, canvasContext: ctx,
         viewport: scaledViewport,
       }).promise;
 

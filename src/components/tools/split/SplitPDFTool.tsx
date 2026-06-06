@@ -118,7 +118,7 @@ export function SplitPDFTool({ className = '' }: SplitPDFToolProps) {
           canvas.width = viewport.width;
 
           await page.render({
-            canvasContext: context,
+            canvas: null, canvasContext: context,
             viewport: viewport,
           }).promise;
 

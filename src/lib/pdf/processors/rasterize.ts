@@ -221,7 +221,7 @@ export class RasterizePDFProcessor extends BasePDFProcessor {
 
                         // Render page
                         await page.render({
-                            canvasContext: ctx,
+                            canvas: null, canvasContext: ctx,
                             viewport,
                         }).promise;
 
@@ -309,7 +309,7 @@ export class RasterizePDFProcessor extends BasePDFProcessor {
 
                     // Render page
                     await page.render({
-                        canvasContext: ctx,
+                        canvas: null, canvasContext: ctx,
                         viewport,
                     }).promise;
 

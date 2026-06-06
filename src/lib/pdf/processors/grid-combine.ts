@@ -257,7 +257,7 @@ export class GridCombineProcessor extends BasePDFProcessor {
                         const ctx = canvas.getContext('2d')!;
 
                         await page.render({
-                            canvasContext: ctx,
+                            canvas: null, canvasContext: ctx,
                             viewport,
                         }).promise;
 

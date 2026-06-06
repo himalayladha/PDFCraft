@@ -133,7 +133,7 @@ export function RemoveBlankPagesTool({ className = '' }: RemoveBlankPagesToolPro
           canvas.height = viewport.height;
 
           await page.render({
-            canvasContext: context,
+            canvas: null, canvasContext: context,
             viewport: viewport,
           }).promise;
 
