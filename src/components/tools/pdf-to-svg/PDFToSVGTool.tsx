@@ -10,6 +10,8 @@ import { Card } from '@/components/ui/Card';
 import { pdfToSVG, type PDFToSVGOptions, type SVGResult } from '@/lib/pdf/processors/pdf-to-svg';
 import type { UploadedFile, ProcessOutput } from '@/types/pdf';
 import JSZip from 'jszip';
+import { sanitizeSvg } from '@/lib/utils/html-sanitizer';
+
 
 /**
  * Generate a unique ID for files
@@ -398,7 +400,7 @@ export function PDFToSVGTool({ className = '' }: PDFToSVGToolProps) {
                                     <div
                                         className="w-full h-full flex items-center justify-center"
                                         dangerouslySetInnerHTML={{
-                                            __html: svgResult.svg.replace(/<\?xml[^>]*\?>/, '').replace(/width="[^"]*"/, 'width="100%"').replace(/height="[^"]*"/, 'height="100%"')
+                                            __html: sanitizeSvg(svgResult.svg.replace(/<\?xml[^>]*\?>/, '').replace(/width="[^"]*"/, 'width="100%"').replace(/height="[^"]*"/, 'height="100%"'))
                                         }}
                                     />
                                 </div>
@@ -463,7 +465,7 @@ export function PDFToSVGTool({ className = '' }: PDFToSVGToolProps) {
                         </div>
                         <div
                             className="p-4"
-                            dangerouslySetInnerHTML={{ __html: svgResults[previewIndex].svg.replace(/<\?xml[^>]*\?>/, '') }}
+                            dangerouslySetInnerHTML={{ __html: sanitizeSvg(svgResults[previewIndex].svg.replace(/<\?xml[^>]*\?>/, '')) }}
                         />
                     </div>
                 </div>

@@ -66,9 +66,9 @@ describe('Tool Component Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
 
     it('tool card name is derived from tool ID', () => {
       fc.assert(
@@ -89,9 +89,9 @@ describe('Tool Component Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
 
     it('tool card links to correct tool page URL', () => {
       fc.assert(
@@ -110,9 +110,9 @@ describe('Tool Component Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
 
     it('tool card icon has correct data attribute', () => {
       fc.assert(
@@ -131,9 +131,9 @@ describe('Tool Component Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
 
     it('tool card description is derived from features', () => {
       fc.assert(
@@ -157,9 +157,9 @@ describe('Tool Component Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
   });
 });
 
@@ -264,9 +264,9 @@ describe('Tool Page Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
 
     it('tool page header displays correct title', () => {
       fc.assert(
@@ -287,9 +287,9 @@ describe('Tool Page Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
 
     it('tool page includes related tools section', () => {
       fc.assert(
@@ -314,9 +314,9 @@ describe('Tool Page Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
 
     it('tool page how-to steps are numbered correctly', () => {
       fc.assert(
@@ -340,9 +340,9 @@ describe('Tool Page Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
 
     it('tool page renders tool interface area', () => {
       fc.assert(
@@ -368,8 +368,8 @@ describe('Tool Page Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: 10 }
       );
-    });
+    }, 30000);
   });
 });

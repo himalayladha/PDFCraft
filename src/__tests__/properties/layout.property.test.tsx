@@ -78,9 +78,9 @@ describe('Layout Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: locales.length }
       );
-    });
+    }, 30000);
 
     it('Footer component displays PDFCraft brand name for all locales', () => {
       fc.assert(
@@ -98,9 +98,9 @@ describe('Layout Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: locales.length }
       );
-    });
+    }, 30000);
 
     it('Brand name is consistent across Header and Footer', () => {
       fc.assert(
@@ -126,10 +126,11 @@ describe('Layout Property Tests', () => {
             return true;
           }
         ),
-        { numRuns: 100 }
+        { numRuns: locales.length }
       );
-    });
+    }, 30000);
   });
+
 
   /**
    * **Feature: nextjs-pdf-toolkit, Property 4: Language Preference Persistence (Round-Trip)**

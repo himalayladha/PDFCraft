@@ -97,6 +97,71 @@ export function sanitizeHtml(html: string): string {
 }
 
 /**
+ * Sanitize an SVG string.
+ * This runs on the client to remove script tags, event handlers, and malicious elements/attributes.
+ */
+export function sanitizeSvg(svgString: string): string {
+  if (typeof window === 'undefined') {
+    // If running in SSR/Node, return safe simplified representation or original string if we cannot parse
+    return svgString.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+  }
+
+  try {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(svgString, 'image/svg+xml');
+
+    // Check for parsing errors
+    const parserError = doc.querySelector('parsererror');
+    if (parserError) {
+      // In case of parsing error, return a minimal safe SVG wrapper
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>';
+    }
+
+    const cleanElement = (element: Element) => {
+      // Remove scripts and foreignObjects which can execute arbitrary HTML/JS
+      const tagName = element.tagName.toLowerCase();
+      if (tagName === 'script' || tagName === 'foreignobject') {
+        element.parentNode?.removeChild(element);
+        return;
+      }
+
+      // Check all attributes
+      const attributes = Array.from(element.attributes);
+      for (const attr of attributes) {
+        const attrName = attr.name.toLowerCase();
+        const attrValue = attr.value.toLowerCase().trim();
+
+        // Remove event handlers (e.g. onclick, onload)
+        if (attrName.startsWith('on')) {
+          element.removeAttribute(attr.name);
+          continue;
+        }
+
+        // Remove dangerous href/xlink:href values (e.g., javascript:, data:text/html)
+        if ((attrName === 'href' || attrName.endsWith(':href')) && !isSafeUrl(attrValue)) {
+          element.removeAttribute(attr.name);
+        }
+      }
+
+      // Recursively clean children
+      const children = Array.from(element.children);
+      for (const child of children) {
+        cleanElement(child);
+      }
+    };
+
+    if (doc.documentElement) {
+      cleanElement(doc.documentElement);
+      return new XMLSerializer().serializeToString(doc.documentElement);
+    }
+  } catch (e) {
+    console.error('Error sanitizing SVG:', e);
+  }
+
+  return svgString;
+}
+
+/**
  * Escape HTML entities for safe text display
  */
 export function escapeHtml(text: string): string {
@@ -109,3 +174,4 @@ export function escapeHtml(text: string): string {
   };
   return text.replace(/[&<>"']/g, char => map[char]);
 }
+

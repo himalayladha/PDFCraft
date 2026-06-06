@@ -515,7 +515,7 @@ export function OCRPDFTool({ className = '' }: OCRPDFToolProps) {
             <h3 className="text-base font-extrabold text-[hsl(var(--color-foreground))]">{t('ocr.successTitle')}</h3>
             <p className="text-xs text-[hsl(var(--color-muted-foreground))]">
               {outputFormat === 'searchable-pdf' 
-                ? t('ocr.successSearchable') 
+                ? t('ocr.successSearchablePdf') 
                 : t('ocr.successText')
               }
             </p>

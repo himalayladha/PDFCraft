@@ -30,11 +30,11 @@ vi.mock('@/lib/pdf/loader-legacy', () => {
         }),
       };
     }),
-    SVGGraphics: vi.fn().mockImplementation(() => {
+    SVGGraphics: function() {
       return {
         getSVG: vi.fn().mockResolvedValue(mockSVGElement),
       };
-    }),
+    },
   };
 
   return {
